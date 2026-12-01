@@ -804,12 +804,12 @@ footer p{margin:0;font-size:11px;color:var(--muted);line-height:1.8}
       else if(out)
         accNotes.push('아이보리 비니는 중성 톤이라 데님·그레이·베이지 어디에나 붙어요. 브라운 스웨이드와는 톤온톤이 되니 이너만 화이트로 정리하세요.');
     }
-    if(accentAccs.length){
-      const accNames = accentAccs.map(id => byId[id].name).join(' · ');
+    if(accentAccs.length === 1){
+      const accName = byId[accentAccs[0]].name;
       if(colored <= 1 && !pointGarments.length)
-        accNotes.push(accNames + '은 70:25:5의 마지막 5%로 쓰는 포인트 색이에요. 지금처럼 나머지를 블랙·그레이·데님·화이트로 눌러 두면 얼굴 위에서 한 점만 살아요.');
+        accNotes.push(accName + ' — 70:25:5의 마지막 5%로 쓰는 포인트 색이에요. 나머지를 블랙·그레이·데님·화이트로 눌러 두면 얼굴 위에서 한 점만 살아요.');
       else
-        accNotes.push(accNames + '은 포인트 색이에요. 옷에 이미 색이 많으니 포인트는 이것 하나만 남기고 이너나 아우터 중 하나를 화이트·블랙으로 바꾸세요.');
+        accNotes.push(accName + ' — 포인트 색이에요. 옷에 이미 색이 많으니 포인트는 이것 하나만 남기고 이너나 아우터 중 하나를 화이트·블랙으로 바꾸세요.');
     }
     if(hasAcc('ivory_knit_muffler')){
       if(darkOuter)
