@@ -135,6 +135,7 @@ h1 .hl{color:var(--accent)}
 .weather-note{margin-top:8px;font-size:12px;line-height:1.55;color:#5d5245;background:#f7f1e7;border:1px solid var(--line);border-radius:10px;padding:8px 11px}
 .weather-note b{color:var(--ink)}
 .weather-presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.weather-presets[hidden]{display:none}
 .weather-presets button{font:inherit;font-size:11.5px;border:1px solid var(--line);background:#fffdfa;color:var(--ink2);border-radius:999px;padding:6px 11px;cursor:pointer}
 .weather-presets button:hover{background:#f6f1e8;border-color:#cbbfae}
 .pickers{margin-top:4px;max-width:700px;margin-left:auto;margin-right:auto}
@@ -1047,7 +1048,7 @@ footer p{margin:0;font-size:11px;color:var(--muted);line-height:1.8}
     : (c >= 80 && c <= 82) ? '소나기' : c >= 95 ? '천둥·번개' : '맑음';
 
   const WEATHER_SETS = {
-    cold:    {outer:'puffer', tops:['basic_white_tee', 'knit_grey19'], bottom:'cargo_nylon_black', accs:['brown_beanie', 'ivory_knit_muffler'], label:'패딩 + 19 니트 + 비니·머플러'},
+    cold:    {outer:'puffer', tops:['basic_white_tee', 'knit_grey19'], bottom:'jogger_grey', accs:['brown_beanie', 'ivory_knit_muffler'], label:'패딩 + 19 니트 + 비니·머플러'},
     coldWet: {outer:'puffer', tops:['basic_white_tee', 'knit_grey19'], bottom:'cargo_nylon_black', accs:['brown_beanie'], label:'패딩 + 나일론 카고 (비·눈)'},
     chilly:  {outer:'coat', tops:['basic_white_tee', 'knit_brown_spao'], bottom:'slacks_black', accs:['ivory_knit_muffler'], label:'코트 + 브이넥 니트 + 아이보리 머플러'},
     midWet:  {outer:'track_black', tops:['basic_white_tee', 'sweat_black'], bottom:'pants_black_cotton', accs:['ivory_beanie'], label:'트랙 집업 + 맨투맨 (비)'},
