@@ -232,7 +232,7 @@ h1 .hl{color:var(--accent)}
 .fit-actions .btn{flex:1 1 120px}
 .btn.danger{background:transparent;color:#a4452f;border-color:#e6cfc4}
 .btn.danger:hover{background:#f7ece6;color:#8c3a27;border-color:#d8b3a4}
-.fit-flag{position:absolute;right:7px;top:7px;font-size:9px;letter-spacing:.02em;background:rgba(28,26,23,.82);color:#f3ece0;padding:2px 5px;border-radius:4px}
+.fit-flag{position:absolute;right:7px;top:7px;font-size:9.5px;letter-spacing:.02em;white-space:nowrap;background:rgba(28,26,23,.84);color:#f3ece0;padding:2px 6px;border-radius:4px}
 .fit-note{margin:11px 0 0;border:1px solid #d9e4d6;background:#f4f8f2;border-radius:11px;padding:10px 12px}
 .fit-note .k{font-size:9.5px;letter-spacing:.14em;color:#4d7a58;font-weight:700}
 .fit-note ul{margin:6px 0 0;padding:0;list-style:none}
@@ -572,7 +572,7 @@ footer p{margin:0;font-size:11px;color:var(--muted);line-height:1.8}
 
   function cardHTML(it){
     return `<button class="card" data-id="${it.id}" aria-label="${esc(it.name)} 상세 보기">
-      <div class="card-img">${it.fitNote ? `<span class="fit-flag">📐 착샷</span>` : ''}${it.note ? `<span class="flag">${esc(it.note)}</span>` : ''}<img src="${it.img}" alt="${esc(it.name)}" loading="lazy" decoding="async"></div>
+      <div class="card-img">${it.fitNote ? `<span class="fit-flag">착샷</span>` : ''}${it.note ? `<span class="flag">${esc(it.note)}</span>` : ''}<img src="${it.img}" alt="${esc(it.name)}" loading="lazy" decoding="async"></div>
       <div class="card-body">
         <div class="card-sub">${esc(it.sub)}</div>
         <div class="card-name">${esc(it.name)}</div>
