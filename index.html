@@ -1533,9 +1533,11 @@ footer p{margin:0;font-size:11px;color:var(--muted);line-height:1.8}
       : r.colorTag === '상 어둡게 · 하 밝게' ? '무게중심을 아래로 내려 어깨가 덜 커 보이고'
       : (r.colorTag && r.colorTag !== '같은 톤온톤') ? '상하 경계가 살아 있고'
       : '색과 소재를 단정하게 묶었고';
-    s.push(goodLine + ' — 색은 ' + names.slice(0, 4).join('·') + ' ' + names.length + '가지'
-      + (r.texTag ? '' : textures.length ? ', 소재는 ' + textures.slice(0, 3).join('·') + ' 결이 살아 있어요.' : ', 소재는 매끈한 쪽으로 정리됐어요.')
-      + (pats.length ? ' ' + pats.join('·') + ' 패턴도 한 점으로 그쳤어요.' : (r.texTag ? ', 패턴은 없이 깔끔해요.' : '')));
+    const patTail = pats.length ? ' ' + pats.join('·') + ' 패턴도 한 점으로 그쳤어요.' : ' 패턴은 없이 깔끔해요.';
+    const s2Tail = r.texTag ? ', ' + patTail.replace(/^ /, '')
+      : (textures.length ? ', 소재는 ' + textures.slice(0, 3).join('·') + ' 결이 살아 있고' + patTail
+        : ', 소재는 매끈한 쪽으로 정리됐고' + patTail);
+    s.push(goodLine + ' — 색은 ' + names.slice(0, 4).join('·') + ' ' + names.length + '가지' + s2Tail);
     const swaps = swapIdeas(r);
     const miss = [];
     if(!out) miss.push('아우터');
