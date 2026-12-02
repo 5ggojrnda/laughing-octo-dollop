@@ -189,6 +189,41 @@ h1 .hl{color:var(--accent)}
 .warnbox li{position:relative;padding-left:11px;font-size:12.5px;line-height:1.6;color:#7a4f34}
 .warnbox li + li{margin-top:4px}
 .warnbox li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:#d09368}
+/* ── 빈 칸 추천 ── */
+.fillbox{margin-top:10px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:13px 14px}
+.fillbox .fh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.fillbox .fh .k{font-size:10px;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.fillbox .fh .t{font-size:11.5px;color:var(--muted)}
+.fill-slot{display:flex;gap:9px;align-items:flex-start;padding:9px 0;border-top:1px dashed var(--line)}
+.fillbox .fill-slot:first-of-type{border-top:none;padding-top:3px}
+.fill-slot .lbl{flex:0 0 44px;font-size:11.5px;font-weight:700;color:var(--ink2);padding-top:7px;letter-spacing:-.01em}
+.fill-slot .lbl span{display:block;font-size:9.5px;color:var(--accent);font-weight:700;margin-top:2px}
+.fill-row{display:flex;gap:7px;flex:1;min-width:0;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.fill-row::-webkit-scrollbar{display:none}
+.rec{display:grid;grid-template-columns:40px 1fr auto;gap:8px;align-items:center;flex:0 0 auto;width:252px;text-align:left;border:1px solid var(--line);background:#fffdfa;border-radius:11px;padding:6px 7px;cursor:pointer;transition:.16s}
+.rec:hover{border-color:#c9bfae;background:#faf5ec;transform:translateY(-1px)}
+.rec img{width:40px;height:54px;object-fit:contain;background:#fff;border-radius:6px;border:1px solid #f1ece2}
+.rec .b{min-width:0;display:block}
+.rec .nm{display:block;font-size:11.5px;font-weight:650;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec .why{display:-webkit-box;font-size:10px;line-height:1.35;color:var(--muted);margin-top:2px;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rec .d{font-size:10px;font-weight:700;color:#3f6b4a;background:#eef4ec;border-radius:999px;padding:2px 6px;white-space:nowrap}
+
+/* ── 패션 총평 · 교체 제안 ── */
+.verdict{margin-top:10px;border:1px solid #2a2622;background:linear-gradient(160deg,#24211d,#322c26);border-radius:16px;padding:16px 17px;color:#f1e9dd;box-shadow:0 14px 30px -24px rgba(28,22,16,.8)}
+.verdict .k{font-size:10px;letter-spacing:.16em;color:#dbb98d;font-weight:700}
+.verdict .t{font-family:var(--serif);font-size:13.5px;line-height:1.8;margin:8px 0 0;color:#ece2d4;letter-spacing:-.01em}
+.verdict .sw-head{margin:14px 0 8px;font-size:10px;letter-spacing:.14em;color:#dbb98d;font-weight:700}
+.verdict .swaps{display:grid;grid-template-columns:1fr;gap:7px}
+@media(min-width:640px){.verdict .swaps{grid-template-columns:1fr 1fr}}
+.swap{display:flex;align-items:center;gap:9px;text-align:left;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.055);border-radius:11px;padding:7px;cursor:pointer;color:inherit;transition:.16s;min-width:0}
+.swap:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.3)}
+.swap img{width:36px;height:48px;object-fit:contain;background:#fff;border-radius:6px;flex:0 0 auto}
+.swap .sub-x{flex:0 0 auto;width:36px;height:48px;display:flex;align-items:center;justify-content:center;border:1px dashed rgba(255,255,255,.28);border-radius:6px;color:#c9bead;font-size:15px}
+.swap .b{min-width:0;flex:1;display:block}
+.swap .nm{display:block;font-size:11.5px;font-weight:650;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.swap .why{display:block;font-size:10px;line-height:1.4;color:#c9bead;margin-top:2px}
+.swap .d{flex:0 0 auto;font-size:10.5px;font-weight:700;color:#b6ddb2;border:1px solid rgba(182,221,178,.35);border-radius:999px;padding:2px 7px;white-space:nowrap}
+@media(max-width:520px){.fill-slot .lbl{flex-basis:34px;font-size:11px}.rec{width:212px;grid-template-columns:34px 1fr auto;gap:6px}.rec img{width:34px;height:46px}.verdict{padding:13px 13px}.verdict .t{font-size:12.5px;line-height:1.75}}
 .eval-empty{border:1px dashed var(--line);border-radius:14px;background:rgba(255,253,250,.55);padding:16px;font-size:12.5px;color:#6a6154;line-height:1.65}
 .eval-empty b{color:var(--ink)}
 
@@ -206,6 +241,8 @@ h1 .hl{color:var(--accent)}
 .saved .sub{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .saved .del{flex:0 0 auto;border:none;background:transparent;color:#b3a898;font-size:15px;cursor:pointer;padding:6px;border-radius:8px}
 .saved .del:hover{color:#a4452f;background:#f7ece6}
+.saved .cp{flex:0 0 auto;border:1px solid var(--line);background:#fffdfa;color:#8b8277;font-size:11.5px;line-height:1;cursor:pointer;padding:7px 6px;border-radius:8px}
+.saved .cp:hover{color:var(--ink);border-color:#cbbfae;background:#f6f1e8}
 .saved .more{flex:0 0 auto;align-self:center;font-size:10px;color:var(--muted);padding:0 2px}
 /* ── 착샷 (IndexedDB · 실착 사진) ── */
 .fit-hint{max-width:700px;margin:6px auto 12px;font-size:11.5px;line-height:1.6;color:#7b7266}
@@ -333,7 +370,7 @@ footer p{margin:0;font-size:11px;color:var(--muted);line-height:1.8}
 
   <!-- ── 코디 조합기 ── -->
   <section class="panel" id="panel-mixer" role="tabpanel" aria-labelledby="tab-mixer">
-    <p class="mix-intro">아우터 → 상의·이너 → 바지 → 신발 → 잡화 순서로 고르세요. 상의·이너는 <b>최대 3겹</b>까지 겹칠 수 있고, 누른 순서대로 <b>1(안쪽)·2·3(겹)</b>이 돼요. 신발은 <b>0~1켤레</b>, 잡화(비니·목도리)는 <b>0~2개</b>까지 고를 수 있고, 비워 둬도 평가는 그대로 돌아가요. 다 고르면 무드·색·비율·고른 신발 궁합·안경·잡화까지 짚어 드려요.</p>
+    <p class="mix-intro">아우터 → 상의·이너 → 바지 → 신발 → 잡화 순서로 고르세요. 상의·이너는 <b>최대 3겹</b>까지 겹칠 수 있고, 누른 순서대로 <b>1(안쪽)·2·3(겹)</b>이 돼요. 신발은 <b>0~1켤레</b>, 잡화(비니·목도리)는 <b>0~2개</b>까지 고를 수 있고, 비워 둬도 평가는 그대로 돌아가요. 다 고르면 무드·색·비율·고른 신발 궁합·잡화까지 짚어 드리고, 맨 아래 <b>패션 총평</b>에서 아쉬운 칸을 짚어 바꿀 옷까지 제안해요. 일부만 골라도 <b>비어 있는 칸의 추천</b>을 바로 띄워 드려요.</p>
 
     <div class="board" id="board">
       <div class="slots">
@@ -347,6 +384,7 @@ footer p{margin:0;font-size:11px;color:var(--muted);line-height:1.8}
       <div class="board-bar">
         <input id="look-name" type="text" maxlength="28" placeholder="코디 이름 (예: 12/5 면접 룩)" aria-label="코디 이름">
         <button class="btn" id="save-btn">이 코디 저장하기</button>
+        <button class="btn ghost tiny" id="copy-btn" title="지금 보드의 룩을 텍스트로 복사">📋 룩 복사</button>
         <button class="btn ghost tiny" id="weather-btn" title="서울 현재 날씨로 조합 추천">🌤️ 날씨 추천</button>
         <button class="btn ghost tiny" id="random-btn" title="랜덤으로 조합">랜덤</button>
         <button class="btn ghost tiny" id="reset-btn" title="선택 비우기">초기화</button>
@@ -415,6 +453,7 @@ footer p{margin:0;font-size:11px;color:var(--muted);line-height:1.8}
     {key:'acc',   num:'5', label:'잡화·모자·목도리', hint:'0~2개 · 선택'}
   ];
   const SLOT_LABEL = {outer:'아우터', top:'상의·이너', bottom:'바지', shoe:'신발', acc:'잡화'};
+  const FILL_LABEL = {outer:'아우터', top:'상의', bottom:'바지', shoe:'신발', acc:'잡화'};
   const FAMILY = {
     coat:'black', track_black:'black', track_denim:'denim', track_hoops:'navy',
     blouson:'brown', khaki_jacket:'olive', puffer:'black', denim_vest:'denim',
@@ -734,13 +773,15 @@ footer p{margin:0;font-size:11px;color:var(--muted);line-height:1.8}
   }
 
   /* ── stylist engine ── */
-  function evaluate(){
-    const out = state.outer ? byId[state.outer] : null;
-    const tops = state.tops.map(id => byId[id]).filter(Boolean);
-    const bot = state.bottom ? byId[state.bottom] : null;
-    const shoe = state.shoe ? byId[state.shoe] : null;
+  function evaluate(){ return evalSet(state); }
+  /* st를 인자로 받는 같은 엔진 — 빈 칸 추천·교체 제안의 '가정' 평가도 이 규칙 그대로 돌린다 */
+  function evalSet(st){
+    const out = st.outer ? byId[st.outer] : null;
+    const tops = st.tops.map(id => byId[id]).filter(Boolean);
+    const bot = st.bottom ? byId[st.bottom] : null;
+    const shoe = st.shoe ? byId[st.shoe] : null;
     const all = [out, ...tops, bot].filter(Boolean);
-    const accs = state.accs.map(id => byId[id]).filter(Boolean);
+    const accs = st.accs.map(id => byId[id]).filter(Boolean);
     const allWithAcc = [...all, ...accs];
     const mt = it => META[it.id] || {style:[], w:2, pat:'none', neck:'none'};
     const complete = !!(out && bot && tops.length);
@@ -958,9 +999,8 @@ footer p{margin:0;font-size:11px;color:var(--muted);line-height:1.8}
     if(accs.length && !accNotes.length)
       accNotes.push('잡화는 얼굴 바로 아래에 오는 색이라 마지막 한 점으로 봐요. 옷이 이미 색이 많으면 무채색 잡화 하나만 남기세요.');
 
-    /* shoes + glasses */
+    /* shoes */
     const shoes = shoe ? shoeVerdict(shoe, {out, tops, bot, moodKey}) : shoesFor(moodKey, bot, tops);
-    const glasses = glassesFor(moodKey);
     if(shoes.warn) warnings.push(shoes.warn);
 
     /* score */
@@ -977,11 +1017,16 @@ footer p{margin:0;font-size:11px;color:var(--muted);line-height:1.8}
     if(!complete) score -= 16;
     score += (shoes.adj || 0);
     score = Math.max(42, Math.min(97, score));
+    /* 감점 요인 — 빈 칸 추천·교체 제안이 '무엇이 풀렸는지' 말할 때 쓴다 */
+    const pen = {colored: Math.max(0, colored - 3), points: points >= 2 ? 1 : 0, pats: uniqPat.length >= 2 ? 1 : 0,
+      light: !lightish ? 1 : 0, bulk: bulk >= 7 ? 1 : 0, denim: denimClash ? 1 : 0,
+      accent: accentPenalty ? 1 : 0, tops3: tops.length === 3 ? 1 : 0, mix: p2 >= 45 ? 1 : 0,
+      complete: !complete ? 1 : 0};
 
     const palette = Array.from(new Set(allWithAcc.map(i => i.color))).slice(0, 6);
     const fitLines = fitItems.map(it => it.name + ' — ' + it.fitNote.brief);
     const fitRefs = Array.from(new Set(fitItems.map(it => it.fitNote.ref))).join(' / ');
-    return {mood: MOODS[moodKey].name, moodKey, desc, chips, color, colorTag, layer, shoes, glasses, warnings, accNotes, score, palette, complete, fitLines, fitRefs, shoeSel: !!shoe};
+    return {mood: MOODS[moodKey].name, moodKey, desc, chips, color, colorTag, layer, shoes, warnings, accNotes, score, pen, palette, complete, fitLines, fitRefs, shoeSel: !!shoe};
   }
 
   /* 고른 신발 × 아우터·하의 무드·색 궁합 */
@@ -1119,19 +1164,6 @@ footer p{margin:0;font-size:11px;color:var(--muted);line-height:1.8}
     return {main:'흰 로우탑 (에어포스 1 \'07)', why:'와이드 데님·코튼 팬츠에 낮은 흰 스니커즈가 시티보이의 마침표예요. 밑단이 넓으니 청키는 피하세요.', alt:'첼시 부츠 — 더 단정하게 갈 때.'};
   }
 
-  function glassesFor(moodKey){
-    const note = ' 전면 폭 140mm 이상으로 고르면 지금 뿔테(3~5mm 작음)보다 얼굴 폭이 맞아요.';
-    if(moodKey === 'amekaji')
-      return {main:'다크 브라운 크라운판토 (아세테이트)', why:'브라운·데님 팔레트와 살이 붙고, 윗선이 일자라 둥근 스퀘어 얼굴에 세로선을 만들어 줘요.' + note, alt:'브라운 호피 웰링턴 — 조금 더 단정하게.'};
-    if(moodKey === 'dandy')
-      return {main:'스모키 차콜 웰링턴', why:'살짝 각진 프레임이 둥근 하관을 상쇄하고, 검정보다 부드러워 코트·슬랙스에 붙어요.' + note, alt:'다크 브라운 크라운판토 — 아메카지로 넘어갈 때.'};
-    if(moodKey === 'preppy')
-      return {main:'다크 브라운 크라운판토', why:'가일컷·옥스퍼드·니트와 궁합이 좋고 이마를 드러낸 헤어와 균형이 맞아요.' + note, alt:'브라운 보우라인(하금테) — 눈매를 살리고 싶은 날.'};
-    if(moodKey === 'sporty')
-      return {main:'스모키 차콜 슬림 사각', why:'후드·트랙과 부딪히지 않게 얇은 사각 프레임. 렌즈는 살짝 작은 편이 가벼워 보여요.' + note, alt:'클리어 그레이 보스턴 — 캐주얼한 날.'};
-    return {main:'클리어 그레이 보스턴', why:'투명한 회색은 옷 색을 덜 가리고, 둥근 사각이라 얼굴 폭이 자연스러워요.' + note, alt:'스모키 차콜 슬림 사각 — 더 날렵하게.'};
-  }
-
   function summary(){
     const out = state.outer ? byId[state.outer] : null;
     const tops = state.tops.map(id => byId[id]).filter(Boolean);
@@ -1149,11 +1181,13 @@ footer p{margin:0;font-size:11px;color:var(--muted);line-height:1.8}
   function renderEval(){
     const n = (state.outer ? 1 : 0) + state.tops.length + (state.bottom ? 1 : 0) + (state.shoe ? 1 : 0) + state.accs.length;
     if(!n){
-      $('#eval').innerHTML = `<div class="eval-empty"><b>오늘의 스타일리스트</b><br>세 칸을 채우면 스타일 무드(아메카지·댄디·시티보이·스포티), 3색 규칙과 명도 배치, 183cm 기준 비율, 2겹 이상일 때의 V존·밑단 1~2cm, 어울리는 신발·안경까지 한 번에 정리해 드려요. 잡화 칸은 비워 두어도 되고, 비니·목도리를 올리면 얼굴 주변 배색까지 따로 짚어 드려요.</div>`;
+      $('#eval').innerHTML = `<div class="eval-empty"><b>오늘의 스타일리스트</b><br>세 칸을 채우면 스타일 무드(아메카지·댄디·시티보이·스포티), 3색 규칙과 명도 배치, 183cm 기준 비율, 2겹 이상일 때의 V존·밑단 1~2cm, 어울리는 신발까지 한 번에 정리해 드려요. 잡화 칸은 비워 두어도 되고, 비니·목도리를 올리면 얼굴 주변 배색까지 따로 짚어 드려요.</div>`;
       return;
     }
     const r = evaluate();
     const li = arr => arr.map(t => `<li>${esc(t)}</li>`).join('');
+    const fills = fillIdeas(r);
+    const verdict = verdictBlock(r);
     $('#eval').innerHTML = `
       <div class="eval-top">
         <div class="row">
@@ -1167,19 +1201,274 @@ footer p{margin:0;font-size:11px;color:var(--muted);line-height:1.8}
           ${r.palette.map(c => `<span class="sw" style="background:${esc(c)}"></span>`).join('')}
         </div>
       </div>
+      ${fills ? fillHTML(fills) : ''}
       <div class="eval-grid">
         <div class="ecard"><h4>색 · 비율</h4><ul>${li(r.color)}</ul></div>
         <div class="ecard"><h4>레이어링</h4><ul>${li(r.layer)}</ul></div>
-        <div class="ecard"><h4>신발${r.shoeSel ? ' · 고른 신발' : ' · 추천'}</h4><p><b>${esc(r.shoes.main)}</b> — ${esc(r.shoes.why)}</p>${r.shoes.notes && r.shoes.notes.length ? `<ul>${li(r.shoes.notes)}</ul>` : ''}<p>↔ ${esc(r.shoes.alt)}</p></div>
-        <div class="ecard"><h4>안경</h4><p><b>${esc(r.glasses.main)}</b> — ${esc(r.glasses.why)}</p><p>↔ ${esc(r.glasses.alt)}</p></div>
+        <div class="ecard wide"><h4>신발${r.shoeSel ? ' · 고른 신발' : ' · 추천'}</h4><p><b>${esc(r.shoes.main)}</b> — ${esc(r.shoes.why)}</p>${r.shoes.notes && r.shoes.notes.length ? `<ul>${li(r.shoes.notes)}</ul>` : ''}<p>↔ ${esc(r.shoes.alt)}</p></div>
         ${r.accNotes.length ? `<div class="ecard wide"><h4>잡화 · 모자 · 목도리</h4><ul>${li(r.accNotes)}</ul></div>` : ''}
         ${r.fitLines.length ? `<div class="ecard wide fit"><h4>📐 착샷으로 확인된 핏</h4><ul>${li(r.fitLines)}</ul><p>근거: ${esc(r.fitRefs)}</p></div>` : ''}
       </div>
       ${r.warnings.length ? `<div class="warnbox"><h4>주의</h4><ul>${li(r.warnings)}</ul></div>` : ''}
+      ${verdict ? verdictHTML(verdict) : ''}
     `;
   }
 
+  /* ── 빈 칸 추천 · 교체 제안 · 패션 총평 ── */
+  const PEN_KR = {
+    colored: '색 수를 3색 안으로 줄여요', points: '포인트 색을 하나로 정리해요',
+    pats: '패턴 겹침을 풀어요', light: '밝은 톤을 넣어 얼굴을 살려요',
+    bulk: '두꺼운 겹을 줄여 부피를 정리해요', denim: '데님 워싱을 한 단계 벌려요',
+    accent: '포인트 잡화를 하나로 정리해요', tops3: '겹 수를 줄여 목선을 살려요',
+    mix: '무드를 한 축으로 모아요', complete: '빈 칸을 채워 완성해요'
+  };
+  function cloneState(st){
+    return {outer: st.outer, tops: st.tops.slice(), bottom: st.bottom, shoe: st.shoe, accs: st.accs.slice()};
+  }
+  function affinity(it, moodKey){
+    const m = META[it.id];
+    if(!m || !m.style) return 0;
+    return m.style.some(t => TAG_TO_MOOD[t] === moodKey) ? 1 : 0;
+  }
+  function fixedReasons(base, now){
+    const out = [];
+    Object.keys(PEN_KR).forEach(k => { if(base.pen[k] && !now.pen[k]) out.push(PEN_KR[k]); });
+    return out;
+  }
+
+  /* 지금 슬롯을 하나씩 다른 옷으로 가정해 보고, 점수가 오르거나 주의가 풀리는 교체만 남긴다 */
+  function swapIdeas(base){
+    const list = [];
+    const trial = (slot, from, to) => {
+      const st = cloneState(state);
+      if(slot === 'top' || slot === 'acc'){
+        const arr = slot === 'top' ? st.tops : st.accs;
+        const i = from ? arr.indexOf(from) : -1;
+        if(i >= 0){ if(to) arr[i] = to; else arr.splice(i, 1); }
+        else if(to && arr.indexOf(to) < 0) arr.push(to);
+      } else {
+        st[slot] = to || null;
+      }
+      const e = evalSet(st);
+      const d = e.score - base.score;
+      const fixed = fixedReasons(base, e);
+      if(d < 2 && !fixed.length) return;
+      list.push({slot, from: from || '', to: to || '', delta: d, fixed: fixed.length,
+        badge: d > 0 ? '+' + d : '주의' + fixed.length + '↓',
+        why: fixed.slice(0, 2).join(' · ') || (d > 0
+          ? e.mood.split(' · ')[0] + ' 쪽으로 더 정리되고 점수가 올라요'
+          : '주의 ' + fixed.length + '개가 풀리고 무드가 정리돼요')});
+    };
+    const outerPool = ITEMS.filter(i => i.cat === 'outer');
+    const topPoolAll = ITEMS.filter(i => i.cat === 'top' || i.cat === 'inner');
+    const botPool = ITEMS.filter(i => i.cat === 'bottom');
+    const shoePool = ITEMS.filter(i => i.cat === 'shoes');
+    const accPool = ITEMS.filter(i => i.cat === 'acc');
+    const each = (slot, from, arr, skip) => {
+      arr.forEach(it => { if(skip.indexOf(it.id) >= 0) return; trial(slot, from, it.id); });
+    };
+    if(state.outer) each('outer', state.outer, outerPool, [state.outer]);
+    if(state.bottom) each('bottom', state.bottom, botPool, [state.bottom]);
+    if(state.shoe) each('shoe', state.shoe, shoePool, [state.shoe]);
+    state.tops.forEach(from => each('top', from, topPoolAll, state.tops));
+    state.accs.forEach(from => { each('acc', from, accPool, state.accs); trial('acc', from, ''); });
+    list.sort((a, b) => (b.delta + b.fixed * 2) - (a.delta + a.fixed * 2) || b.delta - a.delta);
+    const out = [], per = {};
+    list.forEach(s => {
+      if(out.length >= 3) return;
+      per[s.slot] = per[s.slot] || 0;
+      if(per[s.slot] >= 2) return;
+      per[s.slot]++; out.push(s);
+    });
+    return out;
+  }
+
+  /* 지금 고른 것만 두고, 빈 칸마다 점수가 가장 높이 오르는 옷을 1~2개 */
+  function fillIdeas(base){
+    const slots = [];
+    if(!state.outer) slots.push('outer');
+    if(!state.tops.length) slots.push('top');
+    if(!state.bottom) slots.push('bottom');
+    if(!state.shoe) slots.push('shoe');
+    if(!slots.length && !state.accs.length) slots.push('acc');
+    if(!slots.length) return null;
+    const poolOf = slot => slot === 'top' ? ITEMS.filter(i => i.cat === 'top' || i.cat === 'inner')
+      : slot === 'shoe' ? ITEMS.filter(i => i.cat === 'shoes')
+      : slot === 'acc' ? ITEMS.filter(i => i.cat === 'acc')
+      : ITEMS.filter(i => i.cat === slot);
+    const isFilled = (st, slot) => slot === 'outer' ? !!st.outer : slot === 'bottom' ? !!st.bottom
+      : slot === 'shoe' ? !!st.shoe : slot === 'top' ? st.tops.length > 0 : st.accs.length > 0;
+    const put = (st, slot, id) => {
+      if(slot === 'top') st.tops = st.tops.concat([id]).slice(-MAX_TOPS);
+      else if(slot === 'acc') st.accs = st.accs.concat([id]).slice(-MAX_ACCS);
+      else st[slot] = id;
+    };
+    const trial = (slot, id, fillers) => {
+      const st = cloneState(state);
+      put(st, slot, id);
+      fillers.forEach(f => { if(f.slot !== slot && !isFilled(st, f.slot)) put(st, f.slot, f.id); });
+      return evalSet(st);
+    };
+    const rank = rows => rows.sort((a, b) => b.e.score - a.e.score
+      || a.e.warnings.length - b.e.warnings.length
+      || b.aff - a.aff || b.rep - a.rep);
+    const candidates = slot => poolOf(slot).filter(it => state.tops.indexOf(it.id) < 0 && state.accs.indexOf(it.id) < 0);
+    const fams = [state.outer, state.bottom].concat(state.tops).map(id => id ? FAMILY[id] : null);
+
+    /* 1차: 지금 고른 옷만 두고 칸마다 최고 후보를 고른다 */
+    const best = [];
+    slots.forEach(slot => {
+      if(slot === 'acc') return;
+      const rows = candidates(slot).map(it => ({it, e: trial(slot, it.id, [])}));
+      rank(rows);
+      if(rows.length) best.push({slot, id: rows[0].it.id});
+    });
+
+    /* 2차: 나머지 빈 칸을 1차 추천으로 채운 '완성 룩' 점수로 줄을 세운다 */
+    return {complete: base.complete, rows: slots.map(slot => {
+      const rows = candidates(slot)
+        .map(it => { const e = trial(slot, it.id, best); return {it, e, aff: affinity(it, e.moodKey), rep: fams.indexOf(FAMILY[it.id]) >= 0 ? 1 : 0}; });
+      rank(rows);
+      return {slot, top: rows.length ? rows[0].e.score : 0, picks: rows.slice(0, 2).map(r => {
+        const d = r.e.score - base.score;
+        const mood = r.e.mood.split(' · ')[0];
+        const warn = r.e.warnings.length ? '주의 ' + r.e.warnings.length : '주의 없음';
+        return {it: r.it,
+          why: base.complete
+            ? '완성도 ' + base.score + ' → ' + r.e.score + ' · ' + mood + ' · ' + warn
+            : mood + ' · ' + (r.e.colorTag || '색 균형 유지'),
+          badge: base.complete ? (d > 0 ? '+' + d : '±0')
+            : (r.e.warnings.length ? '주의 ' + r.e.warnings.length : '주의 없음')};
+      })};
+    }).filter(g => g.picks.length)};
+  }
+
+  /* 총평 문장 2~3개 — 실루엣·톤·소재·무드를 한 번에 */
+  function verdictBlock(r){
+    const out = state.outer ? byId[state.outer] : null;
+    const tops = state.tops.map(id => byId[id]).filter(Boolean);
+    const bot = state.bottom ? byId[state.bottom] : null;
+    const all = [out].concat(tops).concat([bot]).filter(Boolean);
+    if(!all.length) return null;
+    const mt = it => META[it.id] || {style:[], w:2, pat:'none', neck:'none'};
+    const fams = [];
+    all.forEach(it => { const f = FAMILY[it.id]; if(f && fams.indexOf(f) < 0) fams.push(f); });
+    const names = fams.map(f => FAMILY_KR[f] || f);
+    const textures = all.filter(it => mt(it).pat === 'texture').map(shortName);
+    const PAT_KR = {check:'체크', graphic:'그래픽', stripe:'스트라이프'};
+    const pats = [];
+    all.forEach(it => { const p = mt(it).pat; if(PAT_KR[p] && pats.indexOf(PAT_KR[p]) < 0) pats.push(PAT_KR[p]); });
+    const sil = bot ? (mt(bot).sil || 'straight') : '';
+    const moodShort = r.mood.split(' · ')[0];
+    const s = [];
+    const topPhrase = tops.length ? (tops.length > 1 ? tops.length + '겹 ' + tops.map(shortName).join('·') : shortName(tops[0])) : '이너 없이';
+    const silKr = sil === 'wide' ? '와이드' : sil === 'tapered' ? '조거' : '';
+    const botName = bot ? shortName(bot) : '';
+    const botPhrase = bot ? (silKr && botName.indexOf(silKr) < 0 ? silKr + ' ' + botName : botName) : '바지 없이';
+    s.push(moodShort + ' 쪽으로 기울고, 위는 ' + topPhrase + ', 아래는 ' + botPhrase
+      + (r.colorTag ? ' — ' + r.colorTag + ' 배색' : '') + '으로 실루엣이 잡혔어요.');
+    s.push('색은 ' + names.slice(0, 4).join('·') + ' ' + names.length + '가지'
+      + (textures.length ? ', 소재는 ' + textures.slice(0, 3).join('·') + ' 결이 살아 있고' : ', 소재는 매끈한 쪽으로 정리됐고')
+      + (pats.length ? ' ' + pats.join('·') + ' 패턴이 한 점 얹혔어요.' : ' 패턴은 없이 깔끔해요.'));
+    const swaps = swapIdeas(r);
+    const miss = [];
+    if(!out) miss.push('아우터');
+    if(!tops.length) miss.push('상의');
+    if(!bot) miss.push('바지');
+    const weak = [
+      ['colored', '색이 ' + names.length + '가지로 늘어 시선이 흩어져요'],
+      ['points', '포인트 색이 두 개 이상이에요'],
+      ['pats', '패턴이 두 종류 겹쳤어요'],
+      ['bulk', '두꺼운 겹이 세 개라 상체가 부해 보여요'],
+      ['denim', '청청 워싱이 한 단계 안 벌어졌어요'],
+      ['accent', '포인트 잡화가 옷 색과 겹쳤어요'],
+      ['mix', '무드가 반씩 섞였어요'],
+      ['tops3', '3겹이라 목 주변이 답답해요'],
+      ['light', '전부 어두워 얼굴이 죽어요']
+    ].filter(w => r.pen[w[0]]).map(w => w[1]);
+    if(miss.length){
+      s.push('아직 ' + miss.join('·') + '이 비어 있어 총평은 반쯤이에요 — '
+        + (swaps.length ? '아래 제안으로 빈 칸부터 채우면 인상이 잡혀요.' : '칸을 채우면 훨씬 또렷해져요.'));
+    } else if(weak.length){
+      s.push('아쉬운 건 ' + weak.slice(0, 2).join(' / ') + ' — '
+        + (swaps.length ? '아래 바꾸기 제안에서 한 칸만 눌러도 인상이 정리돼요.' : '지금 옷장 안에서는 이 조합이 가장 가까워요.'));
+    } else if(swaps.length){
+      s.push('지금 그대로 입어도 흠잡을 칸은 없어요 — 조금 더 올리고 싶으면 아래 한 수만 눌러 보세요.');
+    } else {
+      s.push('지금 그대로 입어도 흠잡을 칸이 없어요 — ' + (state.shoe ? '발끝만 닦고 나가면 돼요.' : '신발만 한 켤레 고르면 완성돼요.'));
+    }
+    return {text: s.join(' '), swaps, score: r.score, warn: r.warnings.length};
+  }
+
+  function fillHTML(data){
+    const rows = data.rows;
+    return `<div class="fillbox">
+      <div class="fh"><span class="k">NEXT · 아직 비어 있는 칸 추천</span><span class="t">${data.complete ? '지금 고른 것과 가장 잘 붙는 순서' : '빈 칸을 추천대로 채운 완성 룩 점수 순서'} · 눌러서 바로 넣기</span></div>
+      ${rows.map(g => `<div class="fill-slot"><div class="lbl">${esc(FILL_LABEL[g.slot])}<span>${g.top ? g.top + '점' : ''}</span></div><div class="fill-row">
+        ${g.picks.map(p => `<button class="rec" data-fill="${g.slot}" data-id="${p.it.id}" title="${esc(p.it.name)} · ${esc(p.why)}" aria-label="${esc(p.it.name)} ${esc(SLOT_LABEL[g.slot])}에 넣기">
+          <img src="${p.it.img}" alt="" loading="lazy" decoding="async">
+          <span class="b"><span class="nm">${esc(shortName(p.it))}</span><span class="why">${esc(p.why)}</span></span>
+          <span class="d">${esc(p.badge)}</span>
+        </button>`).join('')}
+      </div></div>`).join('')}
+    </div>`;
+  }
+
+  function verdictHTML(v){
+    const swaps = v.swaps.length ? `
+      <div class="sw-head">바꾸면 더 좋아지는 한 수 · 눌러서 바로 교체</div>
+      <div class="swaps">${v.swaps.map(sw => {
+        const to = sw.to ? byId[sw.to] : null;
+        return `<button class="swap" data-swap="${sw.slot}" data-from="${esc(sw.from)}" data-to="${esc(sw.to)}" title="${to ? esc(to.name) + ' · ' + esc(sw.why) : '빼기'}" aria-label="${to ? esc(to.name) + '로 바꾸기' : '빼기'}">
+          ${to ? `<img src="${to.img}" alt="">` : `<span class="sub-x">−</span>`}
+          <span class="b"><span class="nm">${to ? esc(shortName(to)) : esc(shortName(byId[sw.from])) + ' 빼기'}</span><span class="why">${esc(sw.why)}</span></span>
+          <span class="d">${esc(sw.badge)}</span>
+        </button>`;
+      }).join('')}</div>` : '';
+    return `<div class="verdict">
+      <div class="k">FASHION VERDICT · 패션 총평</div>
+      <p class="t">${esc(v.text)}</p>
+      ${swaps}
+    </div>`;
+  }
+
   function renderAll(){ renderBoard(); renderEval(); renderPickers(); }
+
+  /* 추천 카드를 누르면 그 칸에 바로 들어가고, 교체 제안을 누르면 그 자리에서 바뀐다 */
+  function applyFill(slot, id){
+    if(slot === 'top'){
+      if(state.tops.indexOf(id) < 0){ state.tops.push(id); if(state.tops.length > MAX_TOPS) state.tops.shift(); }
+    } else if(slot === 'acc'){
+      if(state.accs.indexOf(id) < 0){ state.accs.push(id); if(state.accs.length > MAX_ACCS) state.accs.shift(); }
+    } else {
+      state[slot] = id;
+    }
+    renderAll();
+    toast(shortName(byId[id]) + ' — ' + SLOT_LABEL[slot] + '에 넣었어요');
+  }
+  function applySwap(slot, from, to){
+    if(slot === 'top' || slot === 'acc'){
+      const arr = slot === 'top' ? state.tops : state.accs;
+      const i = from ? arr.indexOf(from) : -1;
+      if(!to){ if(i >= 0) arr.splice(i, 1); }
+      else if(i >= 0) arr[i] = to;
+      else if(arr.indexOf(to) < 0){
+        arr.push(to);
+        if(slot === 'top' && arr.length > MAX_TOPS) arr.shift();
+        if(slot === 'acc' && arr.length > MAX_ACCS) arr.shift();
+      }
+    } else {
+      state[slot] = to || null;
+    }
+    renderAll();
+    toast(to ? shortName(byId[to]) + '로 바꿨어요' : '한 칸을 빼서 정리했어요');
+  }
+  $('#eval').addEventListener('click', e => {
+    const f = e.target.closest('[data-fill]');
+    if(f){ applyFill(f.dataset.fill, f.dataset.id); return; }
+    const s = e.target.closest('[data-swap]');
+    if(s){ applySwap(s.dataset.swap, s.dataset.from, s.dataset.to); return; }
+  });
 
   document.querySelector('.slots').addEventListener('click', e => {
     const u = e.target.closest('[data-unpick]');
@@ -1245,6 +1534,57 @@ footer p{margin:0;font-size:11px;color:var(--muted);line-height:1.8}
       state[g] = state[g] === id ? null : id;
     }
     renderAll();
+  });
+
+  /* ── 오늘 룩 복사 — 채팅에 붙여넣어 평가받는용 (클립보드 + 폴백) ── */
+  function copyDate(ts){
+    const d = ts ? new Date(ts) : new Date();
+    if(isNaN(d.getTime())) return copyDate();
+    const p = n => (n < 10 ? '0' + n : '' + n);
+    return p(d.getMonth() + 1) + '/' + p(d.getDate());
+  }
+  function lookText(name, items, ts){
+    const st = {outer: items.outer || null, tops: (items.tops || []).slice(), bottom: items.bottom || null,
+      shoe: items.shoe || null, accs: (items.accs || []).slice()};
+    const e = evalSet(st);
+    const parts = [];
+    const names = arr => arr.map(id => (byId[id] ? byId[id].name : '')).filter(Boolean);
+    if(st.outer) parts.push('아우터 ' + names([st.outer])[0]);
+    const tops = names(st.tops);
+    if(tops.length) parts.push('상의 ' + tops.join(' + '));
+    if(st.bottom) parts.push('바지 ' + names([st.bottom])[0]);
+    if(st.shoe) parts.push('신발 ' + names([st.shoe])[0]);
+    const accs = names(st.accs);
+    if(accs.length) parts.push('잡화 ' + accs.join(', '));
+    const head = (name || '오늘 룩') + ' · ' + copyDate(ts) + ' · 완성도 ' + e.score + '점'
+      + (e.complete ? ' · ' + e.mood.split(' · ')[0] : '');
+    return head + '\n' + parts.join(' / ');
+  }
+  function copyFallback(txt, done){
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try{ ok = document.execCommand('copy'); }catch(err){ ok = false; }
+    ta.remove();
+    if(ok) done(); else toast('복사가 안 됐어요 — 길게 눌러 직접 복사해 주세요');
+  }
+  function copyText(txt){
+    const done = () => toast('룩을 복사했어요 — 채팅에 붙여넣어 평가받으세요');
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done).catch(() => copyFallback(txt, done));
+    } else {
+      copyFallback(txt, done);
+    }
+  }
+  const boardHasAny = () => !!(state.outer || state.tops.length || state.bottom || state.shoe || state.accs.length);
+  $('#copy-btn').addEventListener('click', () => {
+    if(!boardHasAny()){ toast('먼저 옷을 한 벌 골라 주세요'); return; }
+    const nm = ($('#look-name').value || '').trim() || autoName();
+    copyText(lookText(nm, state));
   });
 
   $('#reset-btn').addEventListener('click', () => {
@@ -1563,6 +1903,7 @@ footer p{margin:0;font-size:11px;color:var(--muted);line-height:1.8}
       const fit = fitMap[s.id];
       const shown = its.slice(0, 3).map(i => `<img src="${i.img}" alt="">`).join('');
       const more = its.length > 3 ? `<span class="more">+${its.length - 3}</span>` : '';
+      const copyBtn = `<button class="cp" data-copy-look="${s.id}" aria-label="${esc(s.name)} 텍스트로 복사" title="이 룩을 텍스트로 복사">⧉</button>`;
       const fitBtn = fit
         ? `<button class="fit-thumb-btn" data-fitopen="${s.id}" aria-label="${esc(s.name)} 착샷 보기" title="착샷 보기"><img src="${fit.thumb}" alt=""></button>`
         : `<button class="fit-add" data-fitadd="${s.id}" aria-label="${esc(s.name)}에 착샷 추가" title="착샷 추가"><span>📷</span>착샷</button>`;
@@ -1573,6 +1914,7 @@ footer p{margin:0;font-size:11px;color:var(--muted);line-height:1.8}
           <div class="sub">${its.map(i => esc(i.name)).join(' · ')}</div>
         </div>
         ${fitBtn}
+        ${copyBtn}
         <button class="del" data-del="${s.id}" aria-label="삭제">✕</button>
       </div>`;
     }).join('');
@@ -1596,6 +1938,13 @@ footer p{margin:0;font-size:11px;color:var(--muted);line-height:1.8}
     toast('코디를 저장했어요' + (state.tops.length > 1 ? ' · ' + state.tops.length + '겹' : '') + ' · 📷로 착샷 추가');
   });
   $('#saved-list').addEventListener('click', e => {
+    const cp = e.target.closest('[data-copy-look]');
+    if(cp){
+      e.stopPropagation();
+      const s = saved.find(x => x.id === cp.dataset.copyLook);
+      if(s) copyText(lookText(s.name, s.items, s.ts));
+      return;
+    }
     const fitAdd = e.target.closest('[data-fitadd]');
     if(fitAdd){
       e.stopPropagation();
