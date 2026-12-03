@@ -3716,6 +3716,9 @@ footer p{margin:0;font-size:11px;color:var(--muted);line-height:1.8}
       k = k || 1; R = c0 / k; G = c1 / k; B = c2 / k;
     }
     R = Math.round(R); G = Math.round(G); B = Math.round(B);
+    const Y = 0.299 * R + 0.587 * G + 0.114 * B;
+    const Cb = 128 - 0.168736 * R - 0.331264 * G + 0.5 * B;
+    const Cr = 128 + 0.5 * R - 0.418688 * G - 0.081312 * B;
     const lab = photoRGB(R, G, B), hsv = photoHSV(R, G, B);
     const hue = Math.atan2(lab.b, lab.a) * 180 / Math.PI;
     const chroma = Math.sqrt(lab.a * lab.a + lab.b * lab.b);
@@ -3769,7 +3772,7 @@ footer p{margin:0;font-size:11px;color:var(--muted);line-height:1.8}
       else if(faceRatio <= 1.18) shape = '둥근형';
       else shape = '계란형';
     }
-    return {R: R, G: G, B: B, L: lab.L, a: lab.a, b: lab.b, hue: hue, chroma: chroma,
+    return {R: R, G: G, B: B, Y: Y, Cb: Cb, Cr: Cr, L: lab.L, a: lab.a, b: lab.b, hue: hue, chroma: chroma,
       warmIdx: warmIdx, tone: tone, shape: shape, faceRatio: faceRatio, jawRatio: jawRatio,
       skinRatio: skinRatio, fallback: fallback, cv: cv};
   }
@@ -3780,8 +3783,9 @@ footer p{margin:0;font-size:11px;color:var(--muted);line-height:1.8}
       <div class="pp-big">${esc(a.tone)} · ${esc(a.shape)}<span>후보</span></div>
       <div class="pp-metrics">
         <span>피부 RGB <b>${a.R}, ${a.G}, ${a.B}</b></span>
+        <span>YCbCr <b>${a.Y.toFixed(0)}, ${a.Cb.toFixed(0)}, ${a.Cr.toFixed(0)}</b></span>
         <span>명도 L* <b>${a.L.toFixed(1)}</b></span>
-        <span>웜/쿨 지수 <b>${a.warmIdx >= 0 ? '+' : ''}${a.warmIdx.toFixed(1)} ${wl}</b></span>
+        <span>색온도 웜/쿨 지수 <b>${a.warmIdx >= 0 ? '+' : ''}${a.warmIdx.toFixed(1)} ${wl}</b></span>
         <span>색상각 <b>${a.hue.toFixed(0)}°</b></span>
         <span>채도 C* <b>${a.chroma.toFixed(1)}</b></span>
         <span>얼굴 가로:세로 <b>${a.faceRatio ? a.faceRatio.toFixed(2) : '—'}</b></span>
