@@ -3457,6 +3457,14 @@ button.hc-imgbtn{display:block;width:100%;padding:0;border:0;background:none;cur
     if(!t) throw new Error('AI가 빈 응답을 보냈어요 — 다시 시도해 주세요');
     return t;
   }
+  /* 모델이 JSON으로 감싸 보낸 경우({"text":"..."})에도 문장만 꺼낸다 */
+  function aiPlainText(t){
+    let s = String(t || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '').trim();
+    if(s.charAt(0) === '{' && s.charAt(s.length - 1) === '}'){
+      try{ const j = JSON.parse(s); if(typeof j.text === 'string') s = j.text; }catch(e){}
+    }
+    return s.trim();
+  }
   function aiJSON(data){
     let t = aiText(data).replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '').trim();
     const s = t.indexOf('{'), e = t.lastIndexOf('}');
@@ -3754,7 +3762,7 @@ button.hc-imgbtn{display:block;width:100%;padding:0;border:0;background:none;cur
       + '프로필: ' + prof + '\n조건: ' + fx + '\n앱 자체 점수: ' + r.score + '/100 · ' + r.mood + '\n조합:\n- ' + pieces.join('\n- ');
     try{
       const data = await aiFetch(AI_TEXT_MODEL, [{text: prompt}], {temperature: 0.55});
-      AI_VERDICT = {sig: sig, text: aiText(data), busy: false, err: ''};
+      AI_VERDICT = {sig: sig, text: aiPlainText(aiText(data)), busy: false, err: ''};
     }catch(e){
       AI_VERDICT = {sig: sig, text: '', busy: false, err: e.message};
     }
