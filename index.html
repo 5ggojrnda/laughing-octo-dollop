@@ -1144,7 +1144,7 @@ footer p{margin:0;font-size:11px;color:var(--muted);line-height:1.8}
   /* ── stats ── */
   const count = cat => activeItems().filter(i => i.cat === cat).length;
   function renderStats(){
-    const mine = USER_ITEMS.length;
+    const mine = USER_ITEMS.filter(i => !isArchived(i.id)).length;
     $('#stats').innerHTML = [
       ['옷', activeItems().length, 1], ['아우터', count('outer')], ['상의·이너', count('top') + count('inner')],
       ['바지', count('bottom')], ['신발', count('shoes')], ['잡화', count('acc')],
