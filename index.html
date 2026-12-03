@@ -502,6 +502,43 @@ footer p{margin:0;font-size:11px;color:var(--muted);line-height:1.8}
 #hero-cta{margin-top:2px}
 #hero-cta .btn{flex:0 0 auto}
 @media(max-width:520px){.add-sheet{border-radius:16px}.prof-card{padding:13px 13px}.qcard{padding:11px 12px}.diag{padding:12px 13px}}
+/* ── 헤어 추천 (멀티 셀렉트) ── */
+.hair{max-width:760px}
+.hair-filters{display:grid;gap:11px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:13px 15px;box-shadow:var(--shadow)}
+.hair-fgroup .lbl{display:flex;align-items:baseline;gap:7px;font-size:10px;letter-spacing:.12em;color:var(--muted);font-weight:700;margin-bottom:6px}
+.hair-fgroup .lbl b{font-size:11px;letter-spacing:0;color:var(--accent)}
+.hair-fgroup .lbl .cnt{margin-left:auto;font-size:10.5px;letter-spacing:0;color:var(--muted);font-weight:600}
+.hchips{display:flex;flex-wrap:wrap;gap:6px}
+.hchip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:#fffdfa;color:var(--ink2);border-radius:999px;padding:7px 11px;font-size:11.5px;cursor:pointer;transition:.16s;white-space:nowrap}
+.hchip:hover{border-color:#cbbfae;color:var(--ink)}
+.hchip.is-on{background:var(--ink);border-color:var(--ink);color:#fff}
+.hchip .tagp{font-size:9px;opacity:.75;border:1px solid currentColor;border-radius:4px;padding:0 3px;line-height:1.3}
+.hchip:disabled{opacity:.42;cursor:default}
+.hair-res{margin-top:12px}
+.hair-sum{font-size:12px;line-height:1.6;color:#5f564a;margin:0 0 10px}
+.hair-sum b{color:var(--ink)}
+.hair-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:720px){.hair-grid{grid-template-columns:1fr 1fr}}
+.hair-card{border:1px solid var(--line);border-radius:15px;background:var(--card);padding:13px 14px;min-width:0}
+.hair-card.top1{border-color:#d9bb8a;box-shadow:0 0 0 2px rgba(217,187,138,.26)}
+.hc-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hc-head .rank{font-size:10px;letter-spacing:.12em;font-weight:700;color:var(--accent)}
+.hc-head .nm{font-family:var(--serif);font-size:17px;letter-spacing:-.01em}
+.hc-head .sc{margin-left:auto;font-size:11px;color:var(--muted);white-space:nowrap}
+.hc-head .sc b{font-size:14px;color:var(--ink)}
+.hc-bar{height:5px;border-radius:3px;background:#eee6d9;overflow:hidden;margin:7px 0 8px}
+.hc-bar i{display:block;height:100%;background:linear-gradient(90deg,#a5744a,#8a5a35);border-radius:3px}
+.hc-why{margin:0 0 8px;padding:0;list-style:none}
+.hc-why li{position:relative;padding-left:11px;font-size:11.5px;line-height:1.55;color:#544c41}
+.hc-why li + li{margin-top:4px}
+.hc-why li::before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;background:#c9b79f}
+.hc-line{margin:5px 0 0;font-size:11.5px;line-height:1.6;color:#544c41}
+.hc-line b{display:block;font-size:9.5px;letter-spacing:.12em;color:var(--accent);margin-bottom:2px}
+.hc-meta{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0}
+.hc-meta .chip{font-size:10px}
+.hair-empty{border:1px dashed var(--line);border-radius:14px;background:rgba(255,253,250,.55);padding:15px;font-size:12.5px;line-height:1.65;color:#6a6154}
+.hair-empty b{color:var(--ink)}
+
 </style>
 </head>
 <body>
@@ -515,6 +552,7 @@ footer p{margin:0;font-size:11px;color:var(--muted);line-height:1.8}
       <button class="btn tiny" data-goto="profile" id="hero-profile">내 프로필 채우기</button>
       <button class="btn ghost tiny" data-add-item id="hero-add">+ 옷 추가</button>
       <button class="btn ghost tiny" data-goto="fit" id="hero-quest">기본템 퀘스트</button>
+      <button class="btn ghost tiny" id="hero-hair">💈 헤어 추천</button>
     </div>
     <div class="hero-rule"></div>
   </header>
@@ -652,6 +690,18 @@ footer p{margin:0;font-size:11px;color:var(--muted);line-height:1.8}
       </div>
     </div>
     <div class="anchor-list" id="anchor-list"></div>
+
+    <div class="section-head" id="hair-section">
+      <div>
+        <h2>남자 헤어스타일 추천</h2>
+        <p>얼굴형 · 원하는 이미지 · 지금 옷장의 옷을 <b>여러 개 동시에</b> 고르면 교차 점수로 가장 잘 붙는 스타일 Top 4를 뽑아 드립니다.</p>
+      </div>
+      <div class="head-actions"><button class="btn ghost tiny" id="hair-reset">선택 비우기</button></div>
+    </div>
+    <div class="hair" id="hair">
+      <div class="hair-filters" id="hair-filters"></div>
+      <div class="hair-res" id="hair-res"></div>
+    </div>
   </section>
 
   <!-- ── 핏 진단 · 기본템 퀘스트 ── -->
@@ -900,7 +950,7 @@ footer p{margin:0;font-size:11px;color:var(--muted);line-height:1.8}
     profile: 'dohun-wardrobe-profile-v5', items: 'dohun-wardrobe-useritems-v5',
     archive: 'dohun-wardrobe-archive-v5', anchors: 'dohun-wardrobe-anchors-v5',
     quest: 'dohun-wardrobe-quest-v5', diag: 'dohun-wardrobe-fitdiag-v5',
-    filter: 'dohun-wardrobe-filter-v5'
+    filter: 'dohun-wardrobe-filter-v5', hair: 'dohun-wardrobe-hair-v5'
   };
   const FAM_HEX = {black:'#242220', navy:'#2c3550', grey:'#9a9a9a', denim:'#5a7396', blue:'#5b7ea8',
     brown:'#54382c', beige:'#c2a883', olive:'#7b7f5a', red:'#93402f', white:'#f6f4ef',
@@ -3097,8 +3147,9 @@ footer p{margin:0;font-size:11px;color:var(--muted);line-height:1.8}
     const ok = lsSet(V5_KEYS.profile, PROFILE);
     const now = new Date();
     $('#profile-state').textContent = ok ? '저장됨 · ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0') : '저장 공간이 부족해 저장하지 못했어요';
-    renderHero(); renderProfileGuide(); renderAll();
-    toast('프로필을 저장했어요 — 총평·핏 진단에 반영됩니다');
+    if(PROFILE.face && HAIR_SEL.faces.length === 0){ HAIR_SEL.faces = [PROFILE.face]; saveHair(); }
+    renderHero(); renderProfileGuide(); renderHair(); renderAll();
+    toast('프로필을 저장했어요 — 총평·핏 진단·헤어 추천에 반영됩니다');
   });
   $('#profile-reset').addEventListener('click', () => {
     profDraft = {nick:'', age:'', height:'', weight:'', face:'', tone:'', fit:'세미오버'};
@@ -3126,6 +3177,258 @@ footer p{margin:0;font-size:11px;color:var(--muted);line-height:1.8}
     const b = e.target.closest('[data-unanchor]');
     if(b) toggleAnchor(b.dataset.unanchor);
   });
+  /* ── 남자 헤어스타일 추천 (다중 선택 교차 점수 · 정적) ── */
+  const HAIR_MOOD_LABEL = {neat:'단정·깔끔', boy:'부드러운 남친룩', hip:'힙·트렌디', chic:'시크·샤프', casual:'꾸안꾸'};
+  const HAIR_PIECES = [
+    {key:'coat', label:'싱글·체스터 코트', has: () => itemPool('outer').some(i => /코트/.test(i.name))},
+    {key:'trucker', label:'데님 트러커', has: () => itemPool('outer').some(i => /트러커/.test(i.name))},
+    {key:'blouson', label:'스웨이드·블루종', has: () => itemPool('outer').some(i => /블루종/.test(i.name))},
+    {key:'cardigan', label:'가디건', has: () => itemPool('top').some(i => /가디건/.test(i.name))},
+    {key:'hoodie', label:'후드·맨투맨', has: () => itemPool('top').some(i => /후드|맨투맨/.test(i.name))},
+    {key:'shirt', label:'셔츠·니트', has: () => itemPool('top').some(i => /셔츠|니트/.test(i.name))},
+    {key:'puffer', label:'패딩', has: () => itemPool('outer').some(i => /패딩/.test(i.name))},
+    {key:'track', label:'트랙 집업', has: () => itemPool('outer').some(i => /트랙/.test(i.name))},
+    {key:'beanie', label:'비니·모자 자주 씀', has: () => itemPool('acc').length > 0},
+    {key:'slacks', label:'슬랙스·단정 바지', has: () => itemPool('bottom').some(i => /슬랙스/.test(i.name))},
+    {key:'denim', label:'와이드 데님', has: () => itemPool('bottom').some(i => /데님/.test(i.name))},
+    {key:'sneakers', label:'스니커즈', has: () => itemPool('shoes').some(i => /스니커즈|캔버스|신발/.test(i.name))}
+  ];
+  const PIECE_LABEL = {};
+  HAIR_PIECES.forEach(p => { PIECE_LABEL[p.key] = p.label; });
+
+  const HAIR_STYLES = [
+    {id:'gael', name:'가일컷', diff:3, diffTxt:'보통',
+     face:{'계란형':2,'둥근형':0,'각진형':1,'긴형':2,'역삼각형':2},
+     mood:{neat:1, boy:2, hip:1, chic:0, casual:2},
+     piece:{coat:0, trucker:2, blouson:2, cardigan:1, hoodie:2, shirt:0, puffer:1, track:1, beanie:1, slacks:-1, denim:2, sneakers:1},
+     faceUp:'옆을 붙이고 앞머리를 6:4로 넘겨 얼굴 폭을 줄이면서 이마를 살짝 열어요',
+     faceWhy:{'긴형':'넘긴 앞머리로 이마를 살짝 열고 위 볼륨을 더해 얼굴 길이를 끊어 줘요',
+              '역삼각형':'옆머리를 귀 위로 넘겨 광대·이마 폭을 덮어 어깨와의 대비를 줄여요',
+              '계란형':'얼굴 비율을 그대로 살리는 라인이라 어느 쪽으로 넘겨도 무리 없어요'},
+     moodWhy:{boy:'넘긴 앞머리 결이 부드러워 니트·남친룩과 가장 잘 붙어요',
+              casual:'손으로 한 번만 넘겨도 모양이 나와 꾸안꾸에 맞아요'},
+     pieceWhy:{trucker:'데님 트러커의 거친 결·크롭 실루엣과 가일컷의 부드러운 볼륨이 대비돼요',
+               hoodie:'후드·맨투맨의 캐주얼 위에서 머리 볼륨이 얼굴을 받쳐 줘요',
+               denim:'와이드 데님 볼륨과 균형이 맞아요'},
+     point:'2026은 옆을 완전히 붙이고 윗머리·앞머리에만 볼륨. 가르마는 6:4, 앞머리는 눈썹 위 1~2cm로 짧게.',
+     order:'옆 9mm · 뒷 12mm · 윗머리 8~9cm · 앞머리 눈썹 위 1cm. 옆 다운펌 약하게 1회.',
+     care:'드라이 후 왁스 소량 — 3분',
+     beanie:'비니를 벗으면 옆이 눌려요 — 손에 물 살짝 묻혀 옆은 아래로, 윗머리는 위로 털고 왁스 콩알만큼.'},
+    {id:'ads', name:'애즈펌', diff:4, diffTxt:'높음',
+     face:{'계란형':2,'둥근형':2,'각진형':1,'긴형':1,'역삼각형':1},
+     mood:{neat:0, boy:2, hip:2, chic:-1, casual:2},
+     piece:{coat:-1, trucker:2, blouson:1, cardigan:1, hoodie:2, shirt:0, puffer:1, track:1, beanie:0, slacks:-1, denim:1, sneakers:1},
+     faceUp:'잔 웨이브로 옆 볼륨을 눌러 얼굴 폭을 줄이고 앞머리로 이마를 부드럽게 덮어요',
+     faceWhy:{'둥근형':'잔 웨이브가 옆 볼륨을 눌러 주고 앞머리가 이마를 덮어 얼굴이 작아 보여요',
+              '계란형':'굴곡이 얼굴선을 부드럽게 감싸 어느 각도든 자연스러워요'},
+     moodWhy:{boy:'웨이브의 부드러움이 니트·남친룩에 그대로 붙어요',
+              hip:'2026 힙한 무드의 기본값 — 볼륨보다 잔결이 포인트예요',
+              casual:'손으로 비틀기만 해도 모양이 나 꾸안꾸에 편해요'},
+     pieceWhy:{hoodie:'후드·맨투맨의 캐주얼과 결이 같아요',
+               trucker:'트러커의 거친 데님과 웨이브의 부드러움이 대비를 만들어요'},
+     point:'2026 애즈펌은 굵은 웨이브보다 잔결. 앞머리는 눈을 덮지 않게 5mm 짧게, 옆은 귀를 살짝 덮는 길이.',
+     order:'윗머리 7~8cm · 옆 3cm 남기고 애즈펌(볼륨펌) 2회, 앞머리 눈썹 위. 6주마다 컷.',
+     care:'펌 유지 + 드라이 5분',
+     beanie:'비니 안 눌린 웨이브는 손으로 비틀어 살리세요. 비니는 깊게 쓰지 말고 이마 1cm 남기게.'},
+    {id:'see', name:'시스루 댄디컷', diff:2, diffTxt:'낮음',
+     face:{'계란형':2,'둥근형':1,'각진형':1,'긴형':2,'역삼각형':2},
+     mood:{neat:2, boy:1, hip:0, chic:1, casual:1},
+     piece:{coat:2, trucker:0, blouson:1, cardigan:2, hoodie:0, shirt:2, puffer:0, track:-1, beanie:0, slacks:2, denim:0, sneakers:0},
+     faceUp:'옆을 짧게 눌러 얼굴 폭을 줄이고, 얇은 앞머리로 이마를 덮어 상·중안부 비율을 맞춰요',
+     faceWhy:{'긴형':'앞머리를 얇게 내려 이마를 덮고 옆을 짧게 정리해 얼굴 길이를 줄여요',
+              '역삼각형':'옆을 짧게 눌러 광대 폭을 줄이고 앞머리로 이마를 부드럽게 덮어요'},
+     moodWhy:{neat:'옆을 정리한 라인이 셔츠·코트와 붙어 단정하게 읽혀요'},
+     pieceWhy:{coat:'싱글 코트의 라펠·단정한 선과 머리 라인이 같은 방향이에요',
+               shirt:'셔츠 카라 위에서 목선이 깔끔하게 정리돼요',
+               slacks:'슬랙스·코트의 격식과 붙어 세미포멀까지 올라가요'},
+     point:'2026은 앞머리를 얇게(시스루) 내리고 옆은 짧게. 정수리 볼륨을 살려야 이마가 답답해 보이지 않아요.',
+     order:'옆 6mm · 뒷 9mm · 윗머리 6cm · 앞머리 눈썹 위 1~2cm 시스루. 정수리 뿌리펌 약하게.',
+     care:'앞머리 드라이 1분',
+     beanie:'비니를 쓰면 앞머리가 붙어요 — 벗은 뒤 앞머리만 살짝 들어 올려 드라이.'},
+    {id:'shadow', name:'쉐도우펌', diff:4, diffTxt:'높음',
+     face:{'계란형':1,'둥근형':2,'각진형':2,'긴형':1,'역삼각형':1},
+     mood:{neat:1, boy:1, hip:2, chic:2, casual:0},
+     piece:{coat:1, trucker:1, blouson:2, cardigan:0, hoodie:1, shirt:1, puffer:1, track:0, beanie:1, slacks:1, denim:1, sneakers:0},
+     faceUp:'옆을 다운펌으로 붙이고 윗머리만 살짝 넘겨 얼굴 위쪽에 세로선을 만들어요',
+     faceWhy:{'둥근형':'옆을 붙이고 윗머리만 넘겨 세로선을 만들어 둥근 얼굴이 길어 보여요',
+              '각진형':'옆을 눌러 턱선 각과 경쟁하지 않고, 넘긴 앞머리로 이마 각을 부드럽게 해요'},
+     moodWhy:{chic:'옆이 붙고 윗머리만 흐르는 라인이 시크한 인상과 맞아요',
+              hip:'2026 힙한 무드의 시그니처 — 광택보다 매트한 결이 포인트예요'},
+     pieceWhy:{blouson:'스웨이드 블루종의 무게·어두운 톤과 시크한 머리 라인이 이어져요',
+               coat:'코트의 단정한 라인을 머리로 한 번 더 눌러 줘요'},
+     point:'2026 쉐도우펌은 옆을 눌러 붙이고 윗머리만 살짝 넘기는 7:3. 앞머리는 눈썹 위로 올려 시크하게.',
+     order:'옆 6mm · 뒷 9mm · 윗머리 8cm · 앞머리 눈썹 위 2cm. 옆 다운펌 + 뿌리 볼륨펌 1회.',
+     care:'펌 + 매일 드라이 4분',
+     beanie:'비니 자국이 잘 남아요 — 벗은 뒤 뿌리만 손으로 세우고 스프레이 한 번.'},
+    {id:'leaf', name:'리프컷', diff:2, diffTxt:'낮음',
+     face:{'계란형':2,'둥근형':2,'각진형':1,'긴형':2,'역삼각형':2},
+     mood:{neat:0, boy:1, hip:2, chic:1, casual:2},
+     piece:{coat:-1, trucker:2, blouson:1, cardigan:0, hoodie:2, shirt:-1, puffer:1, track:2, beanie:1, slacks:-1, denim:2, sneakers:2},
+     faceUp:'앞머리를 결로 나눠 내려 이마를 가로로 끊고 옆은 붙여 얼굴 폭을 줄여요',
+     faceWhy:{'둥근형':'앞머리를 잎사귀 결로 내려 이마를 가로로 나눠 얼굴이 길어 보여요',
+              '긴형':'앞머리 결이 이마를 덮어 얼굴 길이를 끊어 줘요'},
+     moodWhy:{hip:'결을 살린 앞머리가 힙한 무드의 포인트가 돼요',
+              casual:'손으로 결만 집으면 돼서 꾸안꾸에 가장 편해요'},
+     pieceWhy:{trucker:'트러커·와이드 데님의 캐주얼 볼륨과 리프 결이 같은 결이에요',
+               track:'트랙 집업·조거의 스포티 무드와 붙어요'},
+     point:'2026 리프컷은 앞머리를 잎사귀처럼 결을 살려 내리는 게 핵심. 옆은 붙이고 앞머리 끝만 가볍게.',
+     order:'옆 6mm · 뒷 9mm · 윗머리 7cm · 앞머리 눈썹 위. 옆 다운펌 1회 + 앞머리 질감 컷.',
+     care:'왁스로 결만 1분',
+     beanie:'비니를 쓰면 리프 결이 죽어요 — 벗은 뒤 앞머리를 위에서 아래로 집어 결을 살리세요.'},
+    {id:'ivy', name:'아이비리그컷', diff:1, diffTxt:'낮음',
+     face:{'계란형':2,'둥근형':2,'각진형':2,'긴형':0,'역삼각형':1},
+     mood:{neat:2, boy:0, hip:0, chic:2, casual:1},
+     piece:{coat:2, trucker:0, blouson:1, cardigan:2, hoodie:-1, shirt:2, puffer:0, track:-1, beanie:1, slacks:2, denim:0, sneakers:0},
+     faceUp:'옆을 짧게 정리하고 이마를 드러내 얼굴 폭을 줄이고 시선을 위로 올려요',
+     faceWhy:{'둥근형':'옆을 아주 짧게 정리해 얼굴 폭을 줄이고 이마를 드러내 시선을 위로 올려요',
+              '각진형':'짧게 정리하면 턱선과 머리 라인이 균형을 이뤄요'},
+     moodWhy:{neat:'옆을 짧게 정리한 클래식 라인이 단정한 인상의 기준이에요',
+              chic:'짧은 라인에 옆을 붙이면 각이 살아 시크하게 읽혀요'},
+     pieceWhy:{shirt:'셔츠·니트의 목선과 이마가 함께 드러나 깔끔해요',
+               coat:'코트의 격식과 가장 잘 붙는 짧은 라인이에요',
+               slacks:'슬랙스·세미포멀에 정확히 맞는 라인이에요'},
+     point:'2026 아이비리그는 옆을 아주 짧게, 앞머리는 1~2cm만. 이마를 드러내 얼굴선을 정리하는 게 포인트.',
+     order:'옆 3~6mm · 뒷 6mm · 윗머리 3~4cm · 앞머리 1~2cm. 짧아서 다운펌 불필요.',
+     care:'3~4주마다 컷',
+     beanie:'짧아서 비니 자국이 거의 없어요 — 벗고 손으로만 쓸면 됩니다.'},
+    {id:'drop', name:'드롭컷', diff:1, diffTxt:'낮음',
+     face:{'계란형':1,'둥근형':2,'각진형':2,'긴형':1,'역삼각형':1},
+     mood:{neat:1, boy:1, hip:1, chic:0, casual:2},
+     piece:{coat:0, trucker:1, blouson:1, cardigan:0, hoodie:2, shirt:0, puffer:2, track:2, beanie:2, slacks:0, denim:2, sneakers:2},
+     faceUp:'앞머리를 짧게 떨어뜨려 이마를 가로로 나누고 옆은 붙여 얼굴 폭을 줄여요',
+     faceWhy:{'둥근형':'짧게 떨어지는 앞머리가 이마를 가로로 나눠 얼굴이 길어 보여요',
+              '각진형':'앞머리 선이 둥글게 떨어져 턱 각을 부드럽게 해요'},
+     moodWhy:{casual:'손 볼 것 없이 툭 내리는 라인이 꾸안꾸의 정답이에요',
+              neat:'짧고 정리된 라인이라 단정하게도 보여요'},
+     pieceWhy:{puffer:'패딩·후드의 부피와 짧은 머리 라인이 균형을 맞춰요',
+               beanie:'비니를 자주 쓰는 날 가장 편한 라인이에요'},
+     point:'2026 드롭컷은 앞머리를 눈썹 위로 짧게 내리고 윗머리와 자연스럽게 연결. 손볼 것 없이 툭 내리는 게 답.',
+     order:'옆 9mm · 뒷 12mm · 윗머리 5cm · 앞머리 눈썹 위 1cm로 떨어지게. 옆 다운펌 1회.',
+     care:'왁스 없이도 됨',
+     beanie:'비니를 자주 쓰는 날 최적 — 벗어도 모양이 거의 그대로예요.'},
+    {id:'slick', name:'슬릭 백(포마드)', diff:3, diffTxt:'보통',
+     face:{'계란형':2,'둥근형':0,'각진형':1,'긴형':2,'역삼각형':2},
+     mood:{neat:2, boy:-1, hip:1, chic:2, casual:-2},
+     piece:{coat:2, trucker:-2, blouson:0, cardigan:1, hoodie:-2, shirt:2, puffer:-1, track:-2, beanie:-1, slacks:2, denim:-1, sneakers:-1},
+     faceUp:'옆을 붙이고 앞머리를 뒤로 넘겨 이마를 드러내 얼굴 위쪽에 볼륨을 줘요',
+     faceWhy:{'긴형':'옆을 붙이고 앞머리를 뒤로 넘겨 이마를 드러내 세로선이 살아요',
+              '역삼각형':'옆을 붙여 광대 폭을 줄이고 이마를 드러내 시선을 위로 올려요'},
+     moodWhy:{chic:'광택보다 매트한 슬릭이 시크한 인상과 맞아요',
+              neat:'이마를 드러낸 라인이 셔츠·코트와 단정하게 붙어요'},
+     pieceWhy:{coat:'코트·슬랙스의 격식과 같은 방향의 라인이에요',
+               shirt:'셔츠 카라와 이마가 함께 드러나 단정함이 두 배가 돼요'},
+     point:'2026 슬릭백은 딱 붙이지 말고 옆·뒤만 정리하고 윗머리는 살짝 살려 6:4. 광택은 매트 포마드로.',
+     order:'옆 9mm · 뒷 12mm · 윗머리 7cm · 앞머리를 뒤로 넘길 길이. 펌 없이 컷만, 필요하면 뿌리 볼륨.',
+     care:'매일 포마드·빗질 3분',
+     beanie:'모자를 쓰면 자국이 그대로 남아요 — 벗은 뒤 빗고 포마드 한 번 더.'}
+  ];
+
+  let HAIR_SEL = {faces: [], moods: [], pieces: []};
+  (function loadHair(){
+    const raw = lsGet(V5_KEYS.hair, null);
+    if(raw && typeof raw === 'object'){
+      ['faces', 'moods', 'pieces'].forEach(k => { if(Array.isArray(raw[k])) HAIR_SEL[k] = raw[k].filter(Boolean); });
+    } else if(PROFILE.face && FACE_GUIDE[PROFILE.face]){
+      HAIR_SEL.faces = [PROFILE.face];
+    }
+  })();
+  const saveHair = () => lsSet(V5_KEYS.hair, HAIR_SEL);
+
+  function hairScore(st){
+    const add = {face:{'2':10,'1':5,'0':0,'-1':-8}, mood:{'2':12,'1':6,'0':0,'-1':-9,'-2':-14}, piece:{'2':8,'1':4,'0':0,'-1':-6,'-2':-10}};
+    const used = {face:[], mood:[], piece:[]}, neg = [];
+    const tally = (dim, sel, table, lab) => {
+      let sum = 0;
+      sel.forEach(k => {
+        const w = table[k] === undefined ? 0 : table[k];
+        sum += add[dim][String(w)] || 0;
+        if(w > 0) used[dim].push([k, w]);
+        else if(w < 0) neg.push((lab ? lab(k) : k));
+      });
+      return sel.length ? sum / sel.length : 0;
+    };
+    let s = 50
+      + tally('face', HAIR_SEL.faces, st.face, k => k)
+      + tally('mood', HAIR_SEL.moods, st.mood, k => HAIR_MOOD_LABEL[k])
+      + tally('piece', HAIR_SEL.pieces, st.piece, k => PIECE_LABEL[k]);
+    s = Math.max(38, Math.min(98, Math.round(s)));
+    return {score: s, used, neg};
+  }
+
+  function hairResults(){
+    const rows = HAIR_STYLES.map(st => Object.assign({st: st}, hairScore(st)));
+    rows.sort((a, b) => b.score - a.score || (a.st.diff - b.st.diff));
+    return rows;
+  }
+
+  function renderHair(){
+    const total = HAIR_SEL.faces.length + HAIR_SEL.moods.length + HAIR_SEL.pieces.length;
+    const pieceOpts = HAIR_PIECES.filter(p => { try{ return p.has(); }catch(e){ return false; } });
+    const pieces = pieceOpts.length >= 4 ? pieceOpts : HAIR_PIECES;
+    const group = (key, label, opts, lab) => `<div class="hair-fgroup"><div class="lbl">${esc(label)} <b>${HAIR_SEL[key].length}</b><span class="cnt">여러 개 선택 가능</span></div>
+      <div class="hchips">${opts.map(o => {
+        const v = typeof o === 'string' ? o : o.key;
+        const t = typeof o === 'string' ? o : o.label;
+        const on = HAIR_SEL[key].indexOf(v) >= 0;
+        const linked = key === 'faces' && PROFILE.face === v ? '<span class="tagp">프로필</span>' : '';
+        return `<button type="button" class="hchip${on ? ' is-on' : ''}" data-hk="${key}" data-hv="${esc(v)}" aria-pressed="${on ? 'true' : 'false'}">${esc(t)}${linked}</button>`;
+      }).join('')}</div></div>`;
+    $('#hair-filters').innerHTML =
+      group('faces', '1 · 얼굴형', FACE_OPTIONS)
+      + group('moods', '2 · 원하는 이미지', Object.keys(HAIR_MOOD_LABEL).map(k => ({key: k, label: HAIR_MOOD_LABEL[k]})))
+      + group('pieces', '3 · 지금 옷장의 옷·코디', pieces);
+
+    if(!total){
+      $('#hair-res').innerHTML = `<div class="hair-empty"><b>세 영역에서 하나만 골라도 순위가 나옵니다.</b><br>얼굴형(프로필 값은 자동 선택) → 원하는 이미지 → 지금 입는 아우터·코디를 <b>여러 개 동시에</b> 눌러 보세요. 고른 조건이 겹칠수록 점수가 오르고, 부딪히는 조건은 감점해 아래 Top 4를 다시 매깁니다.</div>`;
+      return;
+    }
+    const rows = hairResults().slice(0, 4);
+    const posCount = rows[0].used.face.length + rows[0].used.mood.length + rows[0].used.piece.length;
+    const sum = `<p class="hair-sum">선택 <b>${total}개</b> · 맞아떨어진 조건 <b>${posCount}개</b> — 교차 점수 상위 <b>${rows.length}개</b>를 뽑았어요. 점수가 같으면 <b>손질이 쉬운 쪽</b>을 위로 뒀습니다.</p>`;
+    const cards = rows.map((r, i) => {
+      const st = r.st;
+      const why = [];
+      const topFace = r.used.face.slice().sort((a, b) => b[1] - a[1])[0];
+      if(topFace) why.push(topFace[0] + ' — ' + (st.faceWhy[topFace[0]] || st.faceUp));
+      const topMood = r.used.mood.slice().sort((a, b) => b[1] - a[1])[0];
+      if(topMood) why.push(HAIR_MOOD_LABEL[topMood[0]] + ' — ' + (st.moodWhy[topMood[0]] || '무드 결이 맞아요'));
+      const topPiece = r.used.piece.slice().sort((a, b) => b[1] - a[1])[0];
+      if(topPiece) why.push(PIECE_LABEL[topPiece[0]] + ' — ' + (st.pieceWhy[topPiece[0]] || '옷과 자연스럽게 붙어요'));
+      if(r.neg.length) why.push('주의: ' + r.neg.slice(0, 2).join(' · ') + ' 쪽은 이 라인과 부딪혀요 — 다른 후보와 비교해 보세요');
+      return `<div class="hair-card${i === 0 ? ' top1' : ''}">
+        <div class="hc-head"><span class="rank">TOP ${i + 1}</span><span class="nm">${esc(st.name)}</span><span class="sc"><b>${r.score}</b>/100</span></div>
+        <div class="hc-bar"><i style="width:${r.score}%"></i></div>
+        <ul class="hc-why">${why.slice(0, 4).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+        <p class="hc-line"><b>2026 스타일링 포인트</b>${esc(st.point)}</p>
+        <p class="hc-line"><b>미용실 주문</b>${esc(st.order)}</p>
+        <div class="hc-meta"><span class="chip">손질 난이도 <b>${esc(st.diffTxt)}</b> · ${esc(st.care)}</span></div>
+        <p class="hc-line"><b>비니·모자 앞머리</b>${esc(st.beanie)}</p>
+      </div>`;
+    }).join('');
+    $('#hair-res').innerHTML = sum + `<div class="hair-grid">${cards}</div>`;
+  }
+  $('#hair-filters').addEventListener('click', e => {
+    const b = e.target.closest('[data-hk]');
+    if(!b) return;
+    const k = b.dataset.hk, v = b.dataset.hv;
+    const arr = HAIR_SEL[k];
+    const i = arr.indexOf(v);
+    if(i >= 0) arr.splice(i, 1); else arr.push(v);
+    saveHair();
+    renderHair();
+  });
+  $('#hair-reset').addEventListener('click', () => {
+    HAIR_SEL = {faces: [], moods: [], pieces: []};
+    saveHair();
+    renderHair();
+    toast('헤어 추천 선택을 비웠어요');
+  });
+  $('#hero-hair').addEventListener('click', () => {
+    showTab('profile', false);
+    const el = $('#hair-section');
+    if(el) el.scrollIntoView({behavior: 'smooth', block: 'start'});
+  });
+
 
   /* ── 기본템 퀘스트 ── */
   function questRows(){
@@ -3395,6 +3698,7 @@ footer p{margin:0;font-size:11px;color:var(--muted);line-height:1.8}
   renderProfileForm();
   renderProfileGuide();
   renderAnchorList();
+  renderHair();
   renderDiag();
   syncFx();
   renderHero();
