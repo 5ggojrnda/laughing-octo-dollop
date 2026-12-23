@@ -2073,6 +2073,19 @@ textarea.pk-input{width:100%;box-sizing:border-box;resize:vertical;min-height:56
     if(bridgeBonus)
       color.push('흰 티·중청에 그레이가 웜과 쿨 사이를 이어 줘서 톤이 한 번에 정리됐어요. 이 브릿지 한 겹이 어스톤 덩어리를 막아 줘요.');
 
+    /* 니트 컬러 조합표 (패션플래닛 2026) — 니트 상의 + 추천 하의 매칭 시 보너스 */
+    const KNIT_COMBOS = {
+      black:['중청','차콜','흑청'], brown:['흑청','올리브','진청'],
+      ivory:['브라운','블랙','그레이'], grey:['연청','아이보리','베이지'],
+      red:['블랙','연청'], navy:['중청','올리브','베이지']
+    };
+    const knitTop = tops.filter(t => /니트/.test(t.name))[0];
+    if(knitTop && bot){
+      const rec = KNIT_COMBOS[FAMILY[knitTop.id]] || [];
+      if(rec.some(k => bot.name.indexOf(k) >= 0))
+        color.push('니트 컬러 조합표에 있는 성공 조합이에요 — ' + shortName(knitTop) + ' + ' + shortName(bot) + '.');
+    }
+
     /* 소재 — 강한 표면 개수, 매끈×거친 대비, 스웨이드+케이블, 광택, 코듀로이+케이블 */
     const strong = all.filter(it => STRONG.indexOf(tex(it)) >= 0);
     const smooth = all.filter(it => SMOOTHTEX.indexOf(tex(it)) >= 0);
@@ -5386,6 +5399,7 @@ var QUESTS=[
  [3,'안 입는 옷 덜어내기','안 입는 옷 보관함으로 3벌 이상 분류 이동',50],
  [3,'기본템 12개 중 절반 채우기','기본템 퀘스트 12개 중 6개 이상 보유 체크 완료',80],
  [3,'3일 연속 오늘의 코디 기록','옷장 조합 기능으로 오늘 입은 룩 3일 기록',70],
+ [3,'니트 컬러 조합 3개 입어보기','조합표(블랙·브라운·아이보리·차콜·버건디·네이비 니트) 중 3가지 조합을 실제로 입고 기록',60],
  [4,'운동 진단 및 첫 루틴 만들기','운동 진단 10문항 완료 후 나만의 주간 루틴 생성',50],
  [4,'주간 운동 목표 첫 달성','설정한 주당 운동 횟수(예: 주 3회) 1주 완주',70],
  [4,'단백질 130g 3일 연속','식단 기록에서 하루 단백질 130g 이상 3일 연속 달성',65],
@@ -5410,13 +5424,13 @@ function questHint(q){
 function renderQuests(){
  var el=$('pk-quests');if(!el)return;
  var lv=levelInfo().level,doneTotal=QUESTS.filter(function(q){return S.quests[q.id];}).length;
- var html='<div class="pk-note" style="margin:0">완료 '+doneTotal+'/25 · 단계가 열리면 체크할 수 있어요. 옷장·운동·식단 탭은 레벨과 상관없이 바로 쓸 수 있어요.</div>';
+ var html='<div class="pk-note" style="margin:0">완료 '+doneTotal+'/'+QUESTS.length+' · 단계가 열리면 체크할 수 있어요. 옷장·운동·식단 탭은 레벨과 상관없이 바로 쓸 수 있어요.</div>';
  QUEST_STAGES.forEach(function(st){
   var locked=lv<st.unlock;
   var qs=QUESTS.filter(function(q){return q.stage===st.stage;});
   var sd=qs.filter(function(q){return S.quests[q.id];}).length;
   html+='<div class="pk-sec" style="margin-top:16px">Stage '+st.stage+' '+st.name+' · '+st.range
-   +(locked?' · 🔒 Lv.'+st.unlock+'부터 열려요':' · '+sd+'/5 완료')+'</div>'
+   +(locked?' · 🔒 Lv.'+st.unlock+'부터 열려요':' · '+sd+'/'+qs.length+' 완료')+'</div>'
    +'<div class="pk-bar" style="margin:0 0 9px"><div class="pk-barfill" style="width:'+(sd/5*100)+'%"></div></div>'
    +'<div class="pk-list">'+qs.map(function(q){
      var done=!!S.quests[q.id];
@@ -5510,7 +5524,7 @@ function renderRecord(){
   +stat(fmtNum(S.exp),'누적 EXP')
   +stat(exDoneCount()+'회','운동 누적 완료')
   +stat(exWeek+'회 / '+exMonth+'회','운동 최근 7일 / 이번 달')
-  +stat(questDone+'/25','성장 퀘스트 완료')
+  +stat(questDone+'/'+QUESTS.length,'성장 퀘스트 완료')
   +stat('🟢'+groom.g+' 🟡'+groom.y+' 🔴'+groom.r,'그루밍 신호등')
   +stat(fmtG(avgProtein)+'g','최근 7일 평균 단백질 (기록한 날)')
   +stat(proteinDays7+'/7일','최근 7일 단백질 130g 달성')
