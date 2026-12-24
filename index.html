@@ -5415,7 +5415,8 @@ var QUESTS=[
  [5,'상황별 TPO 코디 3종 완성','데이트·캠퍼스·모임 3가지 TPO 저장 코디 각 1세트 완성',80],
  [5,'액세서리·잡화 기본 갖추기','안경·가방·벨트·시계 중 2가지 이상 옷장 등록',70],
  [5,'내 색조합 팔레트 정하기','자주 입는 메인 컬러 2개 + 포인트 컬러 1개 설정 완료',65],
- [5,'패린이 졸업 주간','피부·청결·운동·식단 주간 달성률 모두 80% 이상 1주 기록',100]
+ [5,'패린이 졸업 주간','피부·청결·운동·식단 주간 달성률 모두 80% 이상 1주 기록',100],
+ [3,'기본 바지 4종 갖추기','스웻 팬츠·청바지·슬랙스·치노팬츠 4종(전부 와이드 핏)을 옷장에 갖추기',60]
 ].map(function(r,i){return{id:'q'+(i+1),stage:r[0],name:r[1],crit:r[2],exp:r[3]};});
 function proteinStreak(){
  var d=todayStr();if(dietTotals(d).protein<130)d=addDays(d,-1);
@@ -5437,7 +5438,7 @@ function renderQuests(){
   var sd=qs.filter(function(q){return S.quests[q.id];}).length;
   html+='<div class="pk-sec" style="margin-top:16px">Stage '+st.stage+' '+st.name+' · '+st.range
    +(locked?' · 🔒 Lv.'+st.unlock+'부터 열려요':' · '+sd+'/'+qs.length+' 완료')+'</div>'
-   +'<div class="pk-bar" style="margin:0 0 9px"><div class="pk-barfill" style="width:'+(sd/5*100)+'%"></div></div>'
+   +'<div class="pk-bar" style="margin:0 0 9px"><div class="pk-barfill" style="width:'+(qs.length?sd/qs.length*100:0)+'%"></div></div>'
    +'<div class="pk-list">'+qs.map(function(q){
      var done=!!S.quests[q.id];
      return '<div class="pk-item'+(done?' done':'')+(locked&&!done?' pk-locked':'')+'">'
